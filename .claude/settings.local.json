@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(flutter build:*)",
+      "Bash(flutter analyze:*)",
+      "Bash(flutter pub:*)",
+      "Bash(del /f \"lib\\core\\bloc\\global_bloc.dart\")",
+      "Bash(del /f \"lib\\core\\bloc\\global_event.dart\")",
+      "Bash(del /f \"lib\\core\\bloc\\global_state.dart\")",
+      "Bash(rmdir:*)",
+      "Bash(rm:*)",
+      "Bash(flutter run:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
