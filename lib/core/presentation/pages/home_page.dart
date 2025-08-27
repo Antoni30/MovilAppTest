@@ -1,7 +1,7 @@
 import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
+import '../../router/app_router.dart';
 import '../../../features/counter/presentation/bloc/counter_bloc.dart';
 import '../../../features/counter/presentation/widgets/counter_display.dart';
 import '../../../features/counter/presentation/widgets/counter_controls.dart';
@@ -69,11 +69,11 @@ class HomePage extends StatelessWidget {
             ),
             IconButton(
               icon: const Icon(Icons.person),
-              onPressed: () => context.go('/profile'),
+              onPressed: () => AppRouter.go('/profile'),
             ),
             IconButton(
               icon: const Icon(Icons.settings),
-              onPressed: () => context.go('/settings'),
+              onPressed: () => AppRouter.go('/settings'),
             ),
             BlocBuilder<AuthBloc, AuthState>(
               builder: (context, state) {

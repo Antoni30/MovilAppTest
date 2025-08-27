@@ -20,13 +20,14 @@ class MyApp extends StatelessWidget {
       child: Builder(
         builder: (context) {
           final authBloc = context.read<AuthBloc>();
+          AppRouter.initialize(authBloc);
           return GlobalAuthWrapper(
             child: MaterialApp.router(
               title: AppConstants.appName,
               theme: AppTheme.lightTheme,
               darkTheme: AppTheme.darkTheme,
               themeMode: ThemeMode.system,
-              routerConfig: AppRouter.createRouter(authBloc),
+              routerConfig: AppRouter.instance,
               debugShowCheckedModeBanner: false,
             ),
           );

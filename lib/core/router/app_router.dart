@@ -9,9 +9,11 @@ import '../auth/auth_bloc.dart';
 import '../auth/auth_state.dart';
 
 class AppRouter {
+  static late GoRouter _router;
+  static GoRouter get instance => _router;
 
-  static GoRouter createRouter(AuthBloc authBloc) {
-    return   GoRouter(
+  static void initialize(AuthBloc authBloc) {
+    _router = GoRouter(
       initialLocation: '/login',
       refreshListenable: AuthChangeNotifier(authBloc),
       redirect: (context, state) {
@@ -36,7 +38,7 @@ class AppRouter {
         
         if (authState is AuthAuthenticated && isLoginPage) {
           log('🔄 User authenticated, redirecting to home from login');
-          return '/';
+          return '/home';
         }
         
         log('✅ No redirect needed');
@@ -64,10 +66,18 @@ class AppRouter {
           builder: (context, state) => const SettingsPage(),
         ),
       ],
+      errorBuilder: (context, state) => Scaffold(
+        body: Center(
+          child: Text('Page not found: ${state.uri}'),
+        ),
+      ),
     );
   }
-}
 
+  static void go(String location) {
+    _router.go(location);
+  }
+}
 
 class AuthChangeNotifier extends ChangeNotifier {
   final AuthBloc _authBloc;
@@ -78,3 +88,5 @@ class AuthChangeNotifier extends ChangeNotifier {
     });
   }
 }
+
+

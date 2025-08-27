@@ -1,7 +1,7 @@
 import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
+import '../../../../core/router/app_router.dart';
 import '../../../../core/auth/auth_bloc.dart';
 import '../../../../core/auth/auth_event.dart';
 import '../../../../core/auth/auth_state.dart';
@@ -41,10 +41,11 @@ class _LoginPageState extends State<LoginPage> {
               const SnackBar(
                 content: Text('Inicio de sesión exitoso'),
                 backgroundColor: Colors.green,
-                duration: const Duration(seconds: 2),
+                duration: Duration(seconds: 2),
               ),
             );
-            context.go('/home');
+            AppRouter.go('/home');
+      
           } else if (state is AuthError) {
             log('❌ LoginPage: Error detectado - ${state.message}');
             ScaffoldMessenger.of(context).showSnackBar(
