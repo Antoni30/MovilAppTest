@@ -21,6 +21,27 @@ class _LoginPageState extends State<LoginPage> {
 
 
   @override
+  void initState() {
+    super.initState();
+    // Check if we arrived here due to token expiration
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final authState = context.read<AuthBloc>().state;
+      if (authState is AuthTokenExpired) {
+        log('🔄 LoginPage initialized with AuthTokenExpired state');
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(authState.message),
+            backgroundColor: Colors.orange,
+            duration: const Duration(seconds: 4),
+          ),
+        );
+        // Clear the expired state
+        context.read<AuthBloc>().add(AuthLogoutRequested());
+      }
+    });
+  }
+
+  @override
   void dispose() {
     _cedulaController.dispose();
     _passwordController.dispose();
